@@ -51,8 +51,8 @@ pitch the right contractors, developers and EPC firms.
 
 ## Seed data
 
-The dashboard ships with **3,545 real, individually-sourced projects** across
-**40 states/UTs** and **1,280 unique contractors**, with disclosed values
+The dashboard ships with **3,611 real, individually-sourced projects** across
+**42 states/UTs** and **1,294 unique contractors**, with disclosed values
 spanning **₹0.03 Cr (₹3 lakh) to ₹1,30,000 Cr** — from a single village link
 road or panchayat bhawan up to a mega industrial complex — ranging from large
 national EPC firms to small/regional and hyperlocal builders (e.g. K.C.V.R
@@ -99,6 +99,22 @@ existing internal-source records** (a couple of Bihar Ganga bridges, the
 Zojila Tunnel, the Dhubri-Phulbari bridge, etc.) turned out to already have
 a real public source available — those were enriched with a `sourceUrl`
 in place rather than added as duplicate rows.
+
+A final **66 projects** closed two remaining gaps: **PSU (Public Sector
+Undertaking) ownership** — the thinnest `ownerType` category — and
+**small-value projects**, since the dataset skewed heavily toward
+large (₹200+ Cr) work. It now covers real PSUs ranging from NTPC, ONGC,
+GAIL, IOCL/BPCL/HPCL, SAIL, NMDC, NALCO, POWERGRID, RVNL/IRCON, CONCOR,
+shipyards (Cochin, GRSE), HAL/BEL (defence), fertiliser/chemical PSUs
+and state power generators, plus real small-value (often sub-₹1 Cr)
+works — a single anganwadi building, village check dams, a railway
+station facelift, rooftop solar tenders — alongside the existing
+large-project coverage, so the dataset now spans the full range from a
+village-level tender to a ₹1,30,000 Cr mega-project, across all four
+ownership types. As with prior rounds, **9 more existing internal-source
+records** (several PSU refinery/mine/transmission expansions) turned out
+to have a real public source available during this research and were
+enriched with a `sourceUrl` in place.
 
 Every project also carries:
 - A **segment** (`segmentC`) aligned to the sales team's CRM segment
