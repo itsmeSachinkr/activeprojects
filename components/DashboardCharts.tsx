@@ -82,6 +82,21 @@ export function SectorBarChart({ projects }: { projects: Project[] }) {
   );
 }
 
+function renderInsideLabel({ cx, cy, midAngle, innerRadius, outerRadius, percent }: any) {
+  // Positioned strictly between the inner and outer radius, so the label can never
+  // escape the pie's own bounds regardless of how narrow the chart card is.
+  const RADIAN = Math.PI / 180;
+  const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+  const x = cx + radius * Math.cos(-midAngle * RADIAN);
+  const y = cy + radius * Math.sin(-midAngle * RADIAN);
+  if (percent < 0.05) return null;
+  return (
+    <text x={x} y={y} fill="#fff" textAnchor="middle" dominantBaseline="central" fontSize={11} fontWeight={600}>
+      {`${Math.round(percent * 100)}%`}
+    </text>
+  );
+}
+
 export function OwnerPieChart({ projects }: { projects: Project[] }) {
   const counts = new Map<string, number>();
   for (const p of projects) counts.set(p.ownerType, (counts.get(p.ownerType) ?? 0) + 1);
@@ -96,17 +111,17 @@ export function OwnerPieChart({ projects }: { projects: Project[] }) {
             dataKey="value"
             nameKey="name"
             cx="50%"
-            cy="48%"
-            outerRadius={90}
-            innerRadius={50}
-            label={({ name, value }) => `${name}: ${value}`}
+            cy="50%"
+            outerRadius="80%"
+            innerRadius="50%"
+            label={renderInsideLabel}
             labelLine={false}
           >
             {data.map((entry, i) => (
               <Cell key={entry.name} fill={CATEGORICAL[i % CATEGORICAL.length]} />
             ))}
           </Pie>
-          <Tooltip contentStyle={tooltipStyle} />
+          <Tooltip contentStyle={tooltipStyle} formatter={(value: number, name: string) => [value, name]} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
         </PieChart>
       </ResponsiveContainer>
